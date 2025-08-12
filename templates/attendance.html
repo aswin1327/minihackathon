@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>✅ Attendance</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h2>📊 Attendance List</h2>
+    <table>
+        <tr>
+            <th>👤 Name</th>
+            <th>📧 Email</th>
+            <th>✅ Attended</th>
+            <th>⚡ Action</th>
+        </tr>
+        {% for reg in registrations %}
+        <tr>
+            <td>{{ reg.name }}</td>
+            <td>{{ reg.email }}</td>
+            <td>{{ "✔️" if reg.attended else "❌" }}</td>
+            <td><a href="/mark/{{ reg.email }}">🎯 Mark Present</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p><a href="/">⬅️ Back to Home</a></p>
+</body>
+</html>
